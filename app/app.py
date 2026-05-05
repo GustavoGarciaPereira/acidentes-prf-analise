@@ -92,8 +92,8 @@ top_causas = (
     df_filtered["causa_acidente"]
     .value_counts()
     .head(10)
-    .reset_index()
-    .rename(columns={"index": "causa", "causa_acidente": "total"})
+    .reset_index(name="total")
+    .rename(columns={"causa_acidente": "causa"})
 )
 fig_causas = px.bar(
     top_causas,
