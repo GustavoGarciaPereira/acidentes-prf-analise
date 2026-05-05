@@ -1,0 +1,30 @@
+# Virtual environment
+venv/
+.env
+
+# Data (raw CSV is large)
+data/*.csv
+!data/.gitkeep
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Outputs
+outputs/
+!outputs/.gitkeep
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Streamlit secrets
+.streamlit/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
