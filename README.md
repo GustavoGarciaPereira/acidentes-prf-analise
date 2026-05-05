@@ -3,6 +3,9 @@
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://python.org)
 [![Pandas](https://img.shields.io/badge/Pandas-3.0.2-150458?logo=pandas)](https://pandas.pydata.org/)
 [![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.8-F7931E?logo=scikitlearn)](https://scikit-learn.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-3.2-EC4224?logo=xgboost)](https://xgboost.readthedocs.io/)
+[![LightGBM](https://img.shields.io/badge/LightGBM-4.6-6C3BAA?logo=lightgbm)](https://lightgbm.readthedocs.io/)
+[![SHAP](https://img.shields.io/badge/SHAP-0.51-FF6F00?logo=shap)](https://shap.readthedocs.io/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.57-FF4B4B?logo=streamlit)](https://streamlit.io/)
 [![Folium](https://img.shields.io/badge/Folium-0.20-77B829?logo=folium)](https://python-visualization.github.io/folium/)
 [![Licence](https://img.shields.io/badge/Licence-MIT-green)](LICENSE)
@@ -109,13 +112,30 @@ streamlit run app/app.py
 - Clusters por região via Folium
 - Marcadores com pop-ups informativos (causa, tipo, mortos)
 
-### 🤖 Modelo Preditivo
+### 🤖 Modelo Preditivo — Baseline
 - **Alvo:** `acidente_fatal` (mortos > 0)
 - **Features:** UF, causa, condição meteorológica, dia da semana, período do dia, hora
 - **Algoritmo:** Regressão Logística (one-hot encoding)
 - **Acurácia:** 74%
 - **Recall (fatais):** 62%
 - **Principais fatores de risco:** Reação tardia do condutor, Ultrapassagem indevida, Desobediência às normas
+
+### 🧠 Modelagem Avançada (`modelagem_avancada.ipynb`)
+Comparação de 4 algoritmos com otimização de hiperparâmetros e explicabilidade SHAP:
+
+| Modelo | AUC-ROC | Recall (Fatais) | Precision (Fatais) |
+|--------|---------|-----------------|-------------------|
+| Regressão Logística (balanced) | **0.738** | **0.601** | 0.153 |
+| LightGBM (balanced) | 0.707 | 0.542 | 0.160 |
+| Random Forest (balanced) | 0.697 | 0.411 | 0.164 |
+| XGBoost (scale_pos_weight) | 0.647 | 0.357 | 0.164 |
+
+- **Otimização:** GridSearchCV no XGBoost (melhores params: max_depth=6, n_estimators=100)
+- **Amostragem:** 30.000 registros (estratificada) para performance
+- **Balanceamento:** `class_weight='balanced'` nos modelos (sem SMOTE)
+- **Explicabilidade:** SHAP Summary Plot com top 15 features
+- **📈 Curvas ROC:** [outputs/roc_comparison.png](outputs/roc_comparison.png)
+- **📊 SHAP:** [outputs/shap_summary.png](outputs/shap_summary.png)
 
 ---
 
@@ -127,7 +147,10 @@ streamlit run app/app.py
 | **Matplotlib / Seaborn** | Visualizações estáticas |
 | **Plotly** | Gráficos interativos (exportados como HTML) |
 | **Folium** | Mapas interativos com OpenStreetMap |
-| **Scikit-learn** | Regressão Logística e métricas de avaliação |
+| **Scikit-learn** | Regressão Logística, Random Forest, GridSearchCV e métricas |
+| **XGBoost / LightGBM** | Modelos gradient boosting para comparação |
+| **SHAP** | Explicabilidade e importância de features |
+| **Imbalanced-learn** | SMOTE para balanceamento de classes |
 | **Streamlit** | Dashboard interativo para exploração dos dados |
 | **Jupyter Notebook** | Documentação da análise |
 
