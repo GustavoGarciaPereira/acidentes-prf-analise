@@ -147,32 +147,4 @@ Para rodar:
 streamlit run app/app.py
 ```
 
----
-
-## 📝 Post para LinkedIn
-
-> **🚗 73 mil acidentes nas rodovias federais em 2024: o que os dados da PRF revelam?**
->
-> Como Cientista da Computação, resolvi mergulhar nos dados abertos da Polícia Rodoviária Federal para entender o panorama dos acidentes em rodovias federais brasileiras.
->
-> 📊 Alguns insights:
-> • MG, SC e PR lideram em número de ocorrências
-> • Reação tardia do condutor é a principal causa de acidentes fatais
-> • Sexta-feira é o dia com mais registros
-> • Neve e Nevoeiro: condições que mais elevam a letalidade
->
-> 🔧 Usei: Python, Pandas, Plotly, Folium, Scikit-learn e Streamlit.
-> Código aberto no GitHub: [link]
->
-> #DataScience #Python #PRF #SegurançaViária #Portfolio
-
----
-
-## 📄 Licença
-
-Este projeto está sob a licença MIT. Dados originais disponibilizados pela PRF sob licença de dados abertos.
-
----
-
-**Desenvolvido por [Seu Nome](https://github.com/GustavoGarciaPereira)**  
-🔗 [LinkedIn](https://linkedin.com/in/seu-perfil)
+**Desenvolvido por [Gustavo](https://github.com/GustavoGarciaPereira)**
