@@ -193,5 +193,5 @@ st.dataframe(
 st.markdown("---")
 st.markdown(
     "**Fonte:** [PRF — Dados Abertos](https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-acidentes) | "
-    "**Projeto:** github.com/seu-usuario/acidentes-prf-2024"
+    "**Projeto:** github.com/GustavoGarciaPereira/acidentes-prf-2024"
 )

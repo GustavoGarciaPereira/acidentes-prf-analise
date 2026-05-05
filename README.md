@@ -63,7 +63,7 @@ Análise exploratória completa dos **acidentes de trânsito em rodovias federai
 ### 2. Clonar e configurar ambiente
 
 ```bash
-git clone https://github.com/seu-usuario/prf-acidentes-2024.git
+git clone https://github.com/GustavoGarciaPereira/prf-acidentes-2024.git
 cd prf-acidentes-2024
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
@@ -174,5 +174,5 @@ Este projeto está sob a licença MIT. Dados originais disponibilizados pela PRF
 
 ---
 
-**Desenvolvido por [Seu Nome](https://github.com/seu-usuario)**  
+**Desenvolvido por [Seu Nome](https://github.com/GustavoGarciaPereira)**  
 🔗 [LinkedIn](https://linkedin.com/in/seu-perfil)
