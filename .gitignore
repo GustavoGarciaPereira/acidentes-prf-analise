@@ -10,7 +10,8 @@ data/*.csv
 .ipynb_checkpoints/
 
 # Outputs
-outputs/
+outputs/*.html
+outputs/*.csv
 !outputs/.gitkeep
 
 # Python cache
