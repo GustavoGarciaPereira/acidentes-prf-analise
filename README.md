@@ -120,6 +120,19 @@ streamlit run app/app.py
 - **Recall (fatais):** 62%
 - **Principais fatores de risco:** Reação tardia do condutor, Ultrapassagem indevida, Desobediência às normas
 
+### 🗺️ Análises Geoespaciais Avançadas (`analises_geoespaciais.ipynb`)
+Três camadas geoespaciais sobre os acidentes fatais:
+
+1. **Mapa Coroplético por Estado** — total de mortos por UF, sobreposto ao shapefile do IBGE
+   - ![mapa_coropletico_fatais.png](outputs/mapa_coropletico_fatais.png)
+
+2. **Hotspots com DBSCAN** — clustering dos acidentes fatais (eps=0.3, min_samples=10) → 3 clusters identificados
+   - Mapa interativo: [outputs/mapa_hotspots.html](outputs/mapa_hotspots.html)
+
+3. **Ranking de Trechos Críticos** — agrupamento por BR + faixa de km (dezenas), ordenado por total de mortos
+   - Top 3 trechos: BR-116/km 280 (47 mortos), BR-116/km 0 (30), BR-101/km 40 (30)
+   - CSV: [outputs/top_trechos_fatais.csv](outputs/top_trechos_fatais.csv)
+
 ### 🧠 Modelagem Avançada (`modelagem_avancada.ipynb`)
 Comparação de 4 algoritmos com otimização de hiperparâmetros e explicabilidade SHAP:
 
@@ -146,7 +159,9 @@ Comparação de 4 algoritmos com otimização de hiperparâmetros e explicabilid
 | **Pandas / NumPy** | Manipulação e limpeza dos dados |
 | **Matplotlib / Seaborn** | Visualizações estáticas |
 | **Plotly** | Gráficos interativos (exportados como HTML) |
-| **Folium** | Mapas interativos com OpenStreetMap |
+| **Folium** | Mapas interativos com OpenStreetMap e clusters |
+| **Geopandas** | Dados geoespaciais e mapas coropléticos |
+| **DBSCAN (Scikit-learn)** | Detecção de hotspots de acidentes fatais |
 | **Scikit-learn** | Regressão Logística, Random Forest, GridSearchCV e métricas |
 | **XGBoost / LightGBM** | Modelos gradient boosting para comparação |
 | **SHAP** | Explicabilidade e importância de features |
