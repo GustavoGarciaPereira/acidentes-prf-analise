@@ -113,8 +113,13 @@ col_esq, col_dir = st.columns(2)
 with col_esq:
     st.subheader("📅 Acidentes por Dia da Semana")
     dias_ordem = [
-        "segunda-feira", "terça-feira", "quarta-feira",
-        "quinta-feira", "sexta-feira", "sábado", "domingo",
+        "segunda-feira",
+        "terça-feira",
+        "quarta-feira",
+        "quinta-feira",
+        "sexta-feira",
+        "sábado",
+        "domingo",
     ]
     if "dia_semana" in df_filtered.columns:
         dias_counts = df_filtered["dia_semana"].value_counts()
@@ -123,8 +128,9 @@ with col_esq:
             .merge(dias_counts.rename("total"), on="dia_semana", how="left")
             .fillna(0)
         )
-        fig_dias = px.bar(dias_df, x="dia_semana", y="total", color="total",
-                          color_continuous_scale="Blues")
+        fig_dias = px.bar(
+            dias_df, x="dia_semana", y="total", color="total", color_continuous_scale="Blues"
+        )
         fig_dias.update_layout(height=350)
         st.plotly_chart(fig_dias, use_container_width=True)
 
@@ -133,8 +139,9 @@ with col_dir:
     if "hora" in df_filtered.columns:
         hora_counts = df_filtered["hora"].value_counts().sort_index().reset_index()
         hora_counts.columns = ["hora", "total"]
-        fig_hora = px.line(hora_counts, x="hora", y="total", markers=True,
-                           title="Distribuição horária")
+        fig_hora = px.line(
+            hora_counts, x="hora", y="total", markers=True, title="Distribuição horária"
+        )
         fig_hora.update_layout(height=350)
         st.plotly_chart(fig_hora, use_container_width=True)
 

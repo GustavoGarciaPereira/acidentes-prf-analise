@@ -8,6 +8,8 @@
 [![SHAP](https://img.shields.io/badge/SHAP-0.51-FF6F00?logo=shap)](https://shap.readthedocs.io/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.57-FF4B4B?logo=streamlit)](https://streamlit.io/)
 [![Folium](https://img.shields.io/badge/Folium-0.20-77B829?logo=folium)](https://python-visualization.github.io/folium/)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Tests](https://img.shields.io/badge/tests-pytest-green)](https://docs.pytest.org/)
 [![Licence](https://img.shields.io/badge/Licence-MIT-green)](LICENSE)
 
 Análise exploratória completa dos **acidentes de trânsito em rodovias federais brasileiras no ano de 2024**, utilizando dados abertos da **Polícia Rodoviária Federal (PRF)**. O projeto inclui visualizações interativas, mapas de calor, modelo preditivo de classificação e um dashboard Streamlit.
@@ -30,12 +32,40 @@ Análise exploratória completa dos **acidentes de trânsito em rodovias federai
 
 ---
 
+## 🧪 Qualidade de Código
+
+O projeto segue boas práticas de engenharia de software:
+
+| Prática | Ferramenta | Como usar |
+|---------|------------|-----------|
+| **Formatação** | [Black](https://black.readthedocs.io/) (line-length=100) | `venv/bin/black src/ tests/ app/` |
+| **Ordenação de imports** | [isort](https://pycqa.github.io/isort/) (profile black) | `venv/bin/isort src/ tests/` |
+| **Testes unitários** | [pytest](https://docs.pytest.org/) | `venv/bin/python -m pytest tests/ -v` |
+| **Type hints** | PEP 484 | Presentes em todo o `src/` |
+
+### Módulos
+
+```
+src/
+├── __init__.py
+└── preprocess.py          # load_and_clean() + create_features()
+```
+
+- `load_and_clean(path)` → carrega CSV, trata nulos, cria `acidente_fatal`
+- `create_features(df)` → adiciona `mes`, `dia_semana`, `hora`, `periodo_dia`, `gravidade`
+
 ## 🗂️ Estrutura do Projeto
 
 ```
 .
 ├── app/
 │   └── app.py                        # Dashboard Streamlit interativo
+├── src/
+│   ├── __init__.py
+│   └── preprocess.py                 # Funções modulares de pré-processamento
+├── tests/
+│   ├── __init__.py
+│   └── test_preprocess.py            # Testes unitários com pytest
 ├── data/
 │   └── datatran2024.csv              # Dataset original (ignorado no git)
 ├── notebooks/
@@ -50,6 +80,7 @@ Análise exploratória completa dos **acidentes de trânsito em rodovias federai
 │   ├── importancia_features.html     # Importância das features do modelo
 │   └── matriz_confusao.png           # Matriz de confusão
 ├── .gitignore
+├── pyproject.toml                     # Configuração de ferramentas (black, isort, pytest)
 ├── README.md
 └── requirements.txt
 ```
