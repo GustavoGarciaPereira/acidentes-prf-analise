@@ -17,7 +17,7 @@ st.set_page_config(
     layout="wide",
 )
 
-CACHE_PATH = Path("../data/datatran2024.csv")
+CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "datatran2024.csv"
 
 
 @st.cache_data
